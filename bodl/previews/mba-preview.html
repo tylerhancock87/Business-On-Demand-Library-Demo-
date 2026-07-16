@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UToledo MBA — Program Preview</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ============================================================
+   UToledo "The Power To Do" brand palette
+   Official: Midnight Blue #003E7E · Gold #FFD200 · Poppins font
+   Academic accent: Magenta. Primary palette dominates; accent sparing.
+   ============================================================ */
+:root {
+  --bg:#F4F5F7; --surface:#ffffff;
+  --ink:#002E5E; --ink-soft:#2A4A74; --ink-muted:#5E7290;
+  --border:#E0E4EA; --border-strong:#C3CAD6;
+  --navy:#003E7E; --navy-dark:#002A57; --navy-mid:#1257A8; --navy-soft:#E5EEF8; --navy-wash:#F3F8FE;
+  --gold:#FFD200; --gold-dark:#B58A00; --gold-soft:#FFF6CC; --gold-wash:#FFFBE6;
+  --magenta:#C8205E; --magenta-soft:#FBE7EF;
+  --success:#15803D; --success-soft:#ECFDF5;
+  --error:#B91C1C; --error-soft:#FEE2E2;
+  --shadow-sm:0 1px 3px rgba(0,46,94,0.06),0 1px 2px rgba(0,46,94,0.04);
+  --shadow-md:0 4px 16px rgba(0,46,94,0.08);
+  --shadow-lg:0 12px 40px rgba(0,46,94,0.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);color:var(--ink);font-family:'Poppins','Segoe UI',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6;}
+body{overflow-x:hidden;}
+
+/* ===== Top bar ===== */
+.topbar{background:var(--navy-dark);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.topbar .brand{font-size:13px;color:#fff;font-weight:600;letter-spacing:2px;text-transform:uppercase;}
+.topbar .brand span{color:var(--gold);font-weight:700;}
+.topbar .neff{font-size:11px;color:#cdd6ed;letter-spacing:1px;}
+
+/* ===== Container ===== */
+.container{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+/* ===== Hub hero ===== */
+.hero{padding:64px 0 40px;position:relative;}
+.hero-tag{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:16px;}
+.hero h1{font-family:'Poppins',sans-serif;font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1.04;color:var(--navy-dark);margin-bottom:20px;letter-spacing:-0.02em;}
+.hero h1 .accent{color:var(--navy);position:relative;}
+.hero h1 .accent::after{content:'';position:absolute;left:0;right:0;bottom:6px;height:10px;background:var(--gold);opacity:0.55;z-index:-1;border-radius:2px;}
+.hero-sub{font-size:clamp(16px,2vw,19px);font-weight:400;line-height:1.65;color:var(--ink-soft);max-width:640px;}
+.hero-meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;}
+.hero-meta .pill{background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--navy);box-shadow:var(--shadow-sm);}
+.hero-meta .pill span{color:var(--gold-dark);}
+
+/* ===== Progress strip ===== */
+.progress-strip{margin:36px 0 8px;padding:20px 24px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.progress-strip .pbar-wrap{flex:1;min-width:200px;}
+.progress-strip .pbar-label{font-size:12px;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+.progress-strip .pbar{height:8px;background:var(--navy-soft);border-radius:100px;overflow:hidden;}
+.progress-strip .pbar-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--navy-mid));border-radius:100px;width:0%;transition:width 0.6s cubic-bezier(0.4,0,0.2,1);}
+.progress-strip .pcount{font-size:13px;font-weight:600;color:var(--navy);white-space:nowrap;}
+
+/* ===== Section labels ===== */
+.section-head{margin:48px 0 20px;}
+.section-head .eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:8px;}
+.section-head h2{font-family:'Poppins',sans-serif;font-size:28px;font-weight:600;color:var(--navy-dark);letter-spacing:-0.01em;}
+.section-head p{font-size:15px;color:var(--ink-muted);margin-top:6px;max-width:620px;}
+
+/* ===== Module cards ===== */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:24px;}
+.mod-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:0;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform 0.25s,box-shadow 0.25s;display:flex;flex-direction:column;position:relative;}
+.mod-card.clickable{cursor:pointer;}
+.mod-card.clickable:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.mod-card .card-top{height:88px;background:linear-gradient(135deg,var(--navy),var(--navy-mid));position:relative;display:flex;align-items:flex-end;padding:16px 20px;overflow:hidden;}
+.mod-card .card-top.intro{background:linear-gradient(135deg,var(--navy-dark),var(--navy));}
+.mod-card .card-top .deco{position:absolute;top:-30px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,184,28,0.16);}
+.mod-card .card-top .deco2{position:absolute;bottom:-40px;right:30px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.06);}
+.mod-card .card-num{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);position:relative;z-index:2;}
+.mod-card .card-body{padding:20px;flex:1;display:flex;flex-direction:column;}
+.mod-card .card-body h3{font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;color:var(--navy-dark);margin-bottom:8px;line-height:1.2;}
+.mod-card .card-body p{font-size:14px;color:var(--ink-soft);line-height:1.55;flex:1;}
+.mod-card .card-foot{margin-top:16px;display:flex;align-items:center;justify-content:space-between;}
+.mod-card .card-time{font-size:12px;color:var(--ink-muted);font-weight:500;display:flex;align-items:center;gap:5px;}
+.mod-card .card-cta{font-size:13px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:6px;}
+.mod-card .card-cta svg{transition:transform 0.2s;}
+.mod-card.clickable:hover .card-cta svg{transform:translateX(4px);}
+
+/* states */
+.mod-card.locked{opacity:0.72;}
+.mod-card.locked .card-top{background:linear-gradient(135deg,#8A90A8,#A8ADC0);}
+.badge-state{position:absolute;top:14px;right:14px;z-index:3;font-size:11px;font-weight:700;padding:5px 11px;border-radius:100px;letter-spacing:0.5px;}
+.badge-state.done{background:var(--success-soft);color:var(--success);}
+.badge-state.lock{background:rgba(255,255,255,0.18);color:#fff;backdrop-filter:blur(4px);}
+.mod-card .lock-msg{font-size:12.5px;color:var(--ink-muted);font-style:italic;margin-top:10px;padding-top:12px;border-top:1px dashed var(--border-strong);}
+
+/* ===== Master badge card ===== */
+.master-card{background:linear-gradient(135deg,var(--gold-wash),var(--surface));border:2px solid var(--gold);border-radius:20px;padding:28px 30px;margin:8px 0 60px;display:flex;align-items:center;gap:26px;box-shadow:var(--shadow-md);position:relative;overflow:hidden;}
+.master-card .seal{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 18px rgba(194,138,0,0.35);}
+.master-card .seal svg{width:38px;height:38px;}
+.master-card .mc-body{flex:1;}
+.master-card .mc-body .eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:6px;}
+.master-card .mc-body h3{font-family:'Poppins',sans-serif;font-size:23px;font-weight:600;color:var(--navy-dark);margin-bottom:6px;}
+.master-card .mc-body p{font-size:14px;color:var(--ink-soft);}
+.master-card.locked{background:var(--surface);border-color:var(--border-strong);border-style:dashed;}
+.master-card.locked .seal{background:linear-gradient(135deg,#B8BDD0,#9AA0B8);box-shadow:none;}
+.master-card .mc-btn{margin-top:14px;}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;padding:12px 22px;border-radius:100px;border:none;cursor:pointer;transition:all 0.2s;text-decoration:none;}
+.btn-primary{background:var(--navy);color:#fff;}
+.btn-primary:hover{background:var(--navy-dark);transform:translateY(-1px);box-shadow:var(--shadow-md);}
+.btn-gold{background:var(--gold);color:var(--navy-dark);}
+.btn-gold:hover{background:var(--gold-dark);color:#fff;transform:translateY(-1px);box-shadow:var(--shadow-md);}
+.btn-ghost{background:transparent;color:var(--navy);border:1.5px solid var(--border-strong);}
+.btn-ghost:hover{border-color:var(--navy);background:var(--navy-wash);}
+.btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+
+/* ===== Footer ===== */
+.hub-foot{border-top:1px solid var(--border);padding:32px 0 60px;margin-top:20px;text-align:center;}
+.hub-foot p{font-size:12.5px;color:var(--ink-muted);line-height:1.7;}
+.hub-foot .reset-link{font-size:12px;color:var(--ink-muted);text-decoration:underline;cursor:pointer;background:none;border:none;margin-top:10px;}
+
+/* ===== Module view (full screen overlay) ===== */
+.module-view{position:fixed;inset:0;background:var(--bg);z-index:500;overflow-y:auto;display:none;}
+.module-view.active{display:block;}
+.mod-topbar{background:var(--navy-dark);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.mod-topbar .mt-back{background:none;border:none;color:#cdd6ed;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:8px;transition:all 0.2s;font-family:'Poppins',sans-serif;}
+.mod-topbar .mt-back:hover{color:#fff;background:rgba(255,255,255,0.08);}
+.mod-topbar .mt-title{font-size:12px;color:#fff;font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+.mod-topbar .mt-title span{color:var(--gold);}
+
+.mod-progress{position:sticky;top:49px;z-index:49;height:4px;background:var(--navy-soft);}
+.mod-progress-fill{height:100%;background:var(--gold);width:0%;transition:width 0.5s;}
+
+/* ===== Module content ===== */
+.mod-wrap{max-width:760px;margin:0 auto;padding:40px 24px 80px;}
+.mod-hero{margin-bottom:36px;}
+.mod-hero .eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:12px;}
+.mod-hero h1{font-family:'Poppins',sans-serif;font-size:clamp(32px,5vw,44px);font-weight:700;color:var(--navy-dark);line-height:1.05;letter-spacing:-0.02em;margin-bottom:14px;}
+.mod-hero p{font-size:17px;color:var(--ink-soft);line-height:1.6;}
+
+/* step dots */
+.step-track{display:flex;align-items:center;gap:8px;margin-bottom:32px;flex-wrap:wrap;}
+.step-dot{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-muted);}
+.step-dot .dot{width:26px;height:26px;border-radius:50%;background:var(--surface);border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-muted);transition:all 0.3s;}
+.step-dot.active .dot{background:var(--navy);border-color:var(--navy);color:#fff;}
+.step-dot.done .dot{background:var(--success);border-color:var(--success);color:#fff;}
+.step-dot .sd-line{width:24px;height:2px;background:var(--border-strong);}
+
+/* section panels */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:32px;margin-bottom:24px;box-shadow:var(--shadow-sm);display:none;animation:fadeUp 0.4s ease;}
+.panel.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.panel .p-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--navy-mid);margin-bottom:10px;}
+.panel h2{font-family:'Poppins',sans-serif;font-size:26px;font-weight:600;color:var(--navy-dark);margin-bottom:16px;line-height:1.15;}
+.panel h3{font-size:17px;font-weight:700;color:var(--navy-dark);margin:22px 0 10px;}
+.panel p{font-size:15.5px;color:var(--ink-soft);margin-bottom:14px;line-height:1.65;}
+.panel ul{margin:0 0 16px;padding-left:4px;list-style:none;}
+.panel ul li{font-size:15px;color:var(--ink-soft);margin-bottom:10px;padding-left:26px;position:relative;line-height:1.55;}
+.panel ul li::before{content:'';position:absolute;left:4px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--gold);}
+.panel strong{color:var(--navy-dark);font-weight:700;}
+
+/* video placeholder */
+.video-ph{background:linear-gradient(135deg,var(--navy-dark),var(--navy));border-radius:14px;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;margin:8px 0 24px;position:relative;overflow:hidden;border:2px dashed rgba(255,184,28,0.4);}
+.video-ph .play{width:64px;height:64px;border-radius:50%;background:rgba(255,184,28,0.92);display:flex;align-items:center;justify-content:center;margin-bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+.video-ph .play svg{width:26px;height:26px;margin-left:4px;}
+.video-ph .vp-label{font-size:14px;font-weight:700;letter-spacing:0.5px;}
+.video-ph .vp-sub{font-size:12.5px;color:#cdd6ed;margin-top:5px;font-style:italic;}
+.video-ph .vp-tag{position:absolute;top:12px;left:14px;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);background:rgba(14,27,77,0.6);padding:4px 10px;border-radius:6px;}
+
+/* image placeholder */
+.img-ph{background:var(--navy-wash);border:2px dashed var(--border-strong);border-radius:12px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink-muted);margin:8px 0 22px;min-height:160px;text-align:center;}
+.img-ph svg{width:36px;height:36px;margin-bottom:12px;opacity:0.55;}
+.img-ph .ip-label{font-size:13px;font-weight:700;color:var(--navy);}
+.img-ph .ip-sub{font-size:12px;margin-top:4px;font-style:italic;}
+
+/* editor-note callout (visible markers for the coordinator) */
+.edit-note{background:var(--gold-wash);border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:0 0 22px;font-size:13px;color:var(--ink-soft);}
+.edit-note strong{color:var(--gold-dark);}
+
+/* interactive question */
+.quiz{background:var(--navy-wash);border:1px solid var(--navy-soft);border-radius:14px;padding:24px;margin:20px 0;}
+.quiz .q-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy-mid);margin-bottom:10px;}
+.quiz .q-stem{font-size:16px;font-weight:600;color:var(--navy-dark);margin-bottom:16px;line-height:1.4;}
+.quiz .opt{display:block;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:13px 16px;margin-bottom:10px;font-size:14.5px;color:var(--ink-soft);cursor:pointer;transition:all 0.18s;}
+.quiz .opt:hover{border-color:var(--navy-mid);background:#fff;}
+.quiz .opt.selected{border-color:var(--navy);background:#fff;box-shadow:0 0 0 3px var(--navy-soft);}
+.quiz .opt.correct{border-color:var(--success);background:var(--success-soft);}
+.quiz .opt.wrong{border-color:var(--error);background:var(--error-soft);}
+.quiz .q-fb{font-size:14px;line-height:1.55;margin-top:6px;padding:14px 16px;border-radius:10px;display:none;}
+.quiz .q-fb.show{display:block;}
+.quiz .q-fb.ok{background:var(--success-soft);color:var(--success);}
+.quiz .q-fb.no{background:var(--gold-wash);color:var(--gold-dark);}
+
+/* reflection input */
+.reflect{margin:20px 0;}
+.reflect label{display:block;font-size:15px;font-weight:600;color:var(--navy-dark);margin-bottom:10px;}
+.reflect textarea{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;font-family:'Poppins',sans-serif;font-size:15px;color:var(--ink);resize:vertical;min-height:90px;background:var(--surface);transition:border 0.2s;}
+.reflect textarea:focus{outline:none;border-color:var(--navy-mid);box-shadow:0 0 0 3px var(--navy-soft);}
+
+/* pick (select-all / reflect-back) */
+.pick{margin:22px 0 4px;}
+.pick .pick-label{display:block;font-size:16px;font-weight:600;color:var(--navy-dark);margin-bottom:14px;line-height:1.4;}
+.pick-opts{display:flex;flex-direction:column;gap:10px;}
+.pick-opt{display:flex;align-items:center;gap:12px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:13px 16px;font-size:14.5px;color:var(--ink-soft);cursor:pointer;transition:all 0.18s;user-select:none;}
+.pick-opt:hover{border-color:var(--navy-mid);}
+.pick-opt .box{width:22px;height:22px;border-radius:6px;border:2px solid var(--border-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.18s;}
+.pick-opt .box svg{width:14px;height:14px;opacity:0;transition:opacity 0.15s;stroke:#fff;}
+.pick-opt.on{border-color:var(--navy);background:var(--navy-wash);color:var(--navy-dark);font-weight:500;}
+.pick-opt.on .box{background:var(--navy);border-color:var(--navy);}
+.pick-opt.on .box svg{opacity:1;}
+.pick-react{margin-top:14px;padding:13px 16px;border-radius:10px;background:var(--gold-wash);color:var(--gold-dark);font-size:14px;line-height:1.5;display:none;}
+.pick-react.show{display:block;}
+.pick-hint{font-size:12.5px;color:var(--ink-muted);font-style:italic;margin-top:10px;}
+
+/* panel nav */
+.panel-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;}
+
+/* certificate modal */
+.cert-overlay{position:fixed;inset:0;background:rgba(14,27,77,0.82);z-index:1000;display:none;align-items:flex-start;justify-content:center;padding:32px 20px;overflow-y:auto;backdrop-filter:blur(4px);}
+.cert-overlay.active{display:flex;}
+.cert-modal{background:var(--surface);border-radius:22px;max-width:640px;width:100%;padding:36px;box-shadow:var(--shadow-lg);animation:fadeUp 0.4s ease;}
+.cert-modal h2{font-family:'Poppins',sans-serif;font-size:26px;color:var(--navy-dark);margin-bottom:8px;text-align:center;}
+.cert-modal .cm-sub{text-align:center;font-size:14px;color:var(--ink-muted);margin-bottom:24px;}
+.cert-name-row{margin-bottom:20px;}
+.cert-name-row label{display:block;font-size:13px;font-weight:600;color:var(--navy-dark);margin-bottom:8px;}
+.cert-name-row input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'Poppins',sans-serif;font-size:15px;color:var(--ink);}
+.cert-name-row input:focus{outline:none;border-color:var(--navy-mid);box-shadow:0 0 0 3px var(--navy-soft);}
+
+/* the certificate itself */
+.certificate{background:linear-gradient(160deg,#fff,#FAFBFE);border:3px double var(--navy);border-radius:14px;padding:38px 34px;text-align:center;position:relative;margin-bottom:22px;}
+.certificate .c-seal{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 4px 14px rgba(194,138,0,0.3);}
+.certificate .c-seal svg{width:30px;height:30px;}
+.certificate .c-eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:14px;}
+.certificate .c-name{font-family:'Poppins',sans-serif;font-size:32px;font-weight:700;color:var(--navy-dark);margin-bottom:6px;border-bottom:2px solid var(--navy-soft);display:inline-block;padding:0 20px 8px;}
+.certificate .c-statement{font-size:14.5px;color:var(--ink-soft);line-height:1.6;max-width:440px;margin:16px auto 0;}
+.certificate .c-statement em{color:var(--navy);font-style:normal;font-weight:600;}
+.certificate .c-foot{margin-top:24px;display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;color:var(--ink-muted);padding-top:18px;border-top:1px solid var(--border);}
+.certificate .c-foot strong{display:block;color:var(--navy-dark);font-size:12px;margin-top:2px;}
+.full-circle{background:var(--gold-wash);border:1.5px solid var(--gold);border-radius:14px;padding:20px 22px;margin-bottom:16px;}
+.full-circle .fc-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-dark);margin-bottom:10px;}
+.full-circle p{font-size:14.5px;color:var(--ink-soft);margin-bottom:8px;line-height:1.6;}
+.full-circle p:last-child{margin-bottom:0;}
+.full-circle strong{color:var(--navy-dark);}
+.cert-cta{background:var(--navy-wash);border-radius:14px;padding:20px;text-align:center;margin-bottom:8px;}
+.cert-cta h3{font-family:'Poppins',sans-serif;font-size:19px;color:var(--navy-dark);margin-bottom:6px;}
+.cert-cta p{font-size:13.5px;color:var(--ink-soft);margin-bottom:14px;}
+.cert-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px;}
+
+@media (max-width:560px){
+  .master-card{flex-direction:column;text-align:center;}
+  .certificate .c-foot{flex-direction:column;gap:10px;text-align:center;}
+}
+</style>
+<style>.cert-name-row{display:none!important;}</style></head>
+<body>
+<!-- ============ HUB ============ -->
+<div class="topbar">
+  <div class="brand">UToledo <span>MBA</span> · Program Preview</div>
+  <div class="neff">Neff College of Business and Innovation</div>
+</div>
+
+<div id="hubView">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-tag">A 10-minute look inside</div>
+      <h1>See what an <span class="accent">MBA</span><br>could do for you.</h1>
+      <p class="hero-sub">A short, interactive preview of the AACSB-accredited Master of Business Administration at the University of Toledo. Start with the program overview, then explore the concentrations that fit where you want to go.</p>
+      <div class="hero-meta">
+        <div class="pill"><span>●</span> 100% online or hybrid</div>
+        <div class="pill"><span>●</span> Finish in as few as 4 semesters</div>
+        <div class="pill"><span>●</span> 9 specializations</div>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <div class="pbar-wrap">
+        <div class="pbar-label">Your progress</div>
+        <div class="pbar"><div class="pbar-fill" id="hubProgressFill"></div></div>
+      </div>
+      <div class="pcount" id="hubProgressCount">Not started yet</div>
+    </div>
+
+    <!-- Step 1: Intro -->
+    <div class="section-head">
+      <div class="eyebrow">Start here</div>
+      <h2>Program Overview</h2>
+      <p>The who, what, when, where, and why of the UToledo MBA. About 10 minutes.</p>
+    </div>
+    <div class="card-grid" id="introGrid"></div>
+
+    <!-- Step 2: Concentrations -->
+    <div class="section-head">
+      <div class="eyebrow">Explore</div>
+      <h2>Concentration Previews</h2>
+      <p>Complete the overview to unlock these. Each is a focused 10–15 minute look inside a concentration — finish any two to earn your Program Explorer badge.</p>
+    </div>
+    <div class="card-grid" id="concGrid"></div>
+
+    <!-- Master badge -->
+    <div id="masterCardSlot"></div>
+
+    <div class="hub-foot">
+      <p>This is a preview experience, not an application. Your progress is saved on this device only.<br>University of Toledo · John B. and Lillian E. Neff College of Business and Innovation</p>
+      <button class="reset-link" onclick="resetProgress()">Reset my progress</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODULE VIEW ============ -->
+<div class="module-view" id="moduleView">
+  <div class="mod-topbar">
+    <button class="mt-back" onclick="closeModule()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      All modules
+    </button>
+    <div class="mt-title" id="modTopTitle">UToledo <span>MBA</span></div>
+    <div style="width:90px;"></div>
+  </div>
+  <div class="mod-progress"><div class="mod-progress-fill" id="modProgressFill"></div></div>
+  <div class="mod-wrap" id="modWrap"></div>
+</div>
+
+<!-- ============ CERTIFICATE MODAL ============ -->
+<div class="cert-overlay" id="certOverlay">
+  <div class="cert-modal" id="certModal"></div>
+</div>
+
+<script>
+/* ============================================================
+   UToledo MBA Preview — engine
+   Data-driven: add/remove a concentration by editing MODULES.
+   No team/PDF chain. Progress saved in localStorage on device.
+   ============================================================ */
+
+// ---- CONFIG ----
+var CONFIG = {
+  ctaUrl: "https://online.utoledo.edu/programs/business-administration/",
+  concentrationsToUnlockMaster: 2,
+  issuer: "Neff College of Business and Innovation",
+  university: "University of Toledo",
+  storageKey: "utoledo_mba_preview_v1"
+};
+
+/* ------------------------------------------------------------
+   MODULE CONTENT
+   Each module: id, kind ('intro'|'conc'), title, blurb, minutes,
+   and sections[]. Each section has html (content) and optional
+   quiz / reflect. Placeholders are clearly marked for editing.
+   ------------------------------------------------------------ */
+var MODULES = [
+  /* ===================== INTRO ===================== */
+  {
+    id: "intro",
+    kind: "intro",
+    title: "Program Overview",
+    blurb: "The who, what, when, where, and why of the UToledo MBA — and what makes Neff different.",
+    minutes: 10,
+    certStatement: "Completed the <em>Program Overview</em> and explored what the UToledo MBA is all about.",
+    sections: [
+      {
+        eyebrow: "The Why",
+        title: "Why an MBA — and why now?",
+        html:
+          '<div class="video-ph"><div class="vp-tag">Video placeholder</div><div class="play"><svg viewBox="0 0 24 24" fill="#0E1B4D"><path d="M8 5v14l11-7z"/></svg></div><div class="vp-label">Welcome from the Neff Graduate Programs team</div><div class="vp-sub">Drop a 60–90 second welcome video here</div></div>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Short framing video — why pursue an MBA, who thrives in the program, the UToledo difference. ~60–90 sec.</div>' +
+          '<p>An MBA is a career accelerator. It builds the cross-functional fluency — finance, marketing, operations, strategy, leadership — that moves people from doing the work to <strong>deciding the direction.</strong></p>' +
+          '<p>The UToledo MBA is built for people with momentum: working professionals, recent graduates, and career-changers who want to challenge themselves and progress. You do not need a business undergrad degree to start — the program welcomes professionals from every field.</p>' +
+          '<h3>What graduates gain</h3>' +
+          '<ul><li>A broad, integrative view of how a business actually runs</li><li>A specialization that signals depth in the area you care about</li><li>A network of faculty and professionals across industries</li></ul>',
+        quiz: {
+          tag: "Quick check",
+          stem: "Which best describes who the UToledo MBA is designed for?",
+          options: [
+            { t: "Only people with an undergraduate business degree", correct: false },
+            { t: "Working professionals and career-changers from any field", correct: true },
+            { t: "Students who want to study full-time on campus only", correct: false }
+          ],
+          fbOk: "Exactly. The program welcomes professionals from all fields — a business undergrad is not required.",
+          fbNo: "Not quite — the MBA welcomes professionals from any background, business degree or not."
+        }
+      },
+      {
+        eyebrow: "The What",
+        title: "What you'll actually study",
+        html:
+          '<p>The MBA is <strong>33 credit hours</strong>, organized into three parts. The structure is intentionally cross-functional — you build a shared business foundation, then go deep in a specialization.</p>' +
+          '<h3>1 · Common Body of Knowledge <span style="font-weight:400;color:var(--ink-muted);">(up to 9 hours)</span></h3>' +
+          '<p>Foundational accounting, finance, and operations. Waivable if you have equivalent coursework — so many students skip part or all of it.</p>' +
+          '<h3>2 · MBA Core <span style="font-weight:400;color:var(--ink-muted);">(24 hours)</span></h3>' +
+          '<p>Eight integrative courses every student takes — including Strategic Marketing and Analysis, Corporate Finance, Supply Chain Management, and a capstone in Strategic Management.</p>' +
+          '<h3>3 · Electives & Specialization <span style="font-weight:400;color:var(--ink-muted);">(minimum 9 hours)</span></h3>' +
+          '<p>Where you focus. Choose up to two majors, or pick the Administration track to sample broadly across areas.</p>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Confirm current credit totals and any recent curriculum updates with the Graduate Programs office before publishing.</div>',
+        quiz: {
+          tag: "Quick check",
+          stem: "The MBA core is designed to be...",
+          options: [
+            { t: "Narrow and highly specialized from day one", correct: false },
+            { t: "Cross-functional and integrative across business areas", correct: true },
+            { t: "Entirely elective-based with no required courses", correct: false }
+          ],
+          fbOk: "Right — the 24-hour core is cross-functional by design, then you specialize through electives.",
+          fbNo: "Actually, the core is cross-functional and integrative — specialization comes through electives."
+        }
+      },
+      {
+        eyebrow: "The When & Where",
+        title: "When you start, where you study",
+        html:
+          '<div class="img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><div class="ip-label">Image placeholder</div><div class="ip-sub">Campus / online-learning lifestyle photo</div></div>' +
+          '<p><strong>When:</strong> Start in Fall, Spring, or Summer and move at your own pace. A full-time student taking three courses a semester can finish in as few as <strong>four semesters</strong>; a working professional taking two can finish in as few as six.</p>' +
+          '<p><strong>Where:</strong> Your choice. Courses run <strong>fully online, in-class in the evenings, or hybrid</strong> — built around a working life, not the other way around.</p>' +
+          '<h3>Built for work/life balance</h3>' +
+          '<ul><li>Online classes are recorded and archived — learn on your schedule</li><li>Evening in-person options for those who want the room</li><li>Many students use employer tuition assistance to offset cost</li></ul>',
+        quiz: {
+          tag: "Quick check",
+          stem: "A working professional taking two courses per semester can finish in as few as...",
+          options: [
+            { t: "Two semesters", correct: false },
+            { t: "Six semesters", correct: true },
+            { t: "Ten semesters", correct: false }
+          ],
+          fbOk: "Correct — about six semesters at a two-course pace, or four if you go full-time.",
+          fbNo: "Close — it's about six semesters at two courses per term (four if full-time)."
+        }
+      },
+      {
+        eyebrow: "The Who",
+        title: "What makes Neff different",
+        html:
+          '<p>Plenty of schools offer an MBA. Here is what sets the Neff College apart:</p>' +
+          '<h3>AACSB-accredited</h3>' +
+          '<p>The gold standard of business-school accreditation — held by less than 6% of business schools worldwide.</p>' +
+          '<h3>Genuinely flexible</h3>' +
+          '<p>Online, hybrid, or in-person; three start terms; self-paced progress. A program that adapts to your life.</p>' +
+          '<h3>One of the best values in the Midwest</h3>' +
+          '<p>Affordable tuition, generous scholarships, and an ROI that consistently ranks among strong online programs.</p>' +
+          '<h3>Real employer connections</h3>' +
+          '<p>Neff actively builds partnerships with local and national companies, opening doors for internships, projects, and hiring.</p>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Strong spot for a student/alumni testimonial quote or short video. Add 1–2 proof points (ranking, scholarship stat, employer logo strip).</div>',
+        pick: {
+          key: "motivation",
+          label: "Before you move on — what brought you here today? Pick anything that fits.",
+          multi: true,
+          options: [
+            { id: "curious", t: "Just curious what an MBA actually is" },
+            { id: "promotion", t: "Aiming for a promotion or raise" },
+            { id: "switch", t: "Thinking about changing careers or fields" },
+            { id: "startup", t: "Considering starting something of my own" },
+            { id: "lead", t: "Wanting to move into leadership" },
+            { id: "employer", t: "My employer encouraged it" }
+          ],
+          reactOk: "Great — keep that in mind as you explore the concentrations. You'll see how the program connects to it."
+        }
+      }
+    ]
+  },
+
+  /* ===================== MARKETING ===================== */
+  {
+    id: "marketing",
+    kind: "conc",
+    title: "Marketing",
+    blurb: "From strategic analysis to digital campaigns — how the MBA marketing path turns insight into decisions.",
+    minutes: 12,
+    accent: "#C8205E",
+    certStatement: "Completed the <em>Marketing</em> concentration preview, exploring strategic marketing, analysis, and digital marketing in the UToledo MBA.",
+    sections: [
+      {
+        eyebrow: "The core",
+        title: "Marketing is a decision discipline",
+        html:
+          '<div class="video-ph"><div class="vp-tag">Video placeholder</div><div class="play"><svg viewBox="0 0 24 24" fill="#0E1B4D"><path d="M8 5v14l11-7z"/></svg></div><div class="vp-label">Faculty intro: the Marketing concentration</div><div class="vp-sub">Drop a short faculty welcome / concentration overview here</div></div>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Faculty welcome video — what the concentration covers, the kinds of roles it leads to. ~60 sec.</div>' +
+          '<p>People often think marketing is about ads and logos. In an MBA, it is something sharper: <strong>the discipline of deciding where to compete and how to win there.</strong></p>' +
+          '<p>The core MBA course, <strong>Strategic Marketing and Analysis</strong>, is built around that idea — reading a market, segmenting it, choosing a position, and backing those choices with evidence rather than instinct.</p>' +
+          '<h3>The questions marketers own</h3>' +
+          '<ul><li>Who exactly is the customer, and what do they actually value?</li><li>How do we position against everyone else competing for them?</li><li>Which moves are worth the money — and how will we know?</li></ul>',
+        quiz: {
+          tag: "Try it",
+          stem: "A brand can't be everything to everyone. The first strategic marketing move is usually to...",
+          options: [
+            { t: "Lower the price below every competitor", correct: false },
+            { t: "Choose a specific segment and position for it", correct: true },
+            { t: "Advertise on as many channels as possible", correct: false }
+          ],
+          fbOk: "Exactly. Strategy starts with choosing who you're for and what you stand for — not trying to win everyone.",
+          fbNo: "Not quite — strategy starts with choosing a segment and a position, not competing everywhere at once."
+        }
+      },
+      {
+        eyebrow: "The analysis",
+        title: "Where the 'and Analysis' comes in",
+        html:
+          '<p>The modern marketer lives in data. The same course that teaches strategy teaches you to <strong>test it</strong> — to look at what customers do, not just what they say, and let the numbers settle the argument.</p>' +
+          '<div class="img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-5"/></svg><div class="ip-label">Image placeholder</div><div class="ip-sub">Dashboard / analytics screenshot or chart</div></div>' +
+          '<p>Imagine you run two versions of a campaign. Version A reaches more people but few buy. Version B reaches fewer but converts well. Which is "better"? It depends on what you are optimizing for — reach, conversion, or cost per customer. That judgment, backed by data, is the heart of marketing analysis.</p>',
+        quiz: {
+          tag: "Try it",
+          stem: "Campaign A: 10,000 views, 50 sales. Campaign B: 2,000 views, 60 sales. If you care most about converting interest into sales, which performed better?",
+          options: [
+            { t: "Campaign A — it reached far more people", correct: false },
+            { t: "Campaign B — far higher conversion rate", correct: true },
+            { t: "They're equal — both ran a campaign", correct: false }
+          ],
+          fbOk: "Right. B converts 3% vs A's 0.5%. More reach isn't better if it doesn't convert — that's the analytical mindset.",
+          fbNo: "Look at the rates: B converts 3% (60/2000) vs A's 0.5% (50/10000). Reach alone doesn't win."
+        }
+      },
+      {
+        eyebrow: "The elective edge",
+        title: "Going digital",
+        html:
+          '<p>Beyond the core, electives let you specialize. <strong>Digital Marketing</strong> is where strategy meets the channels customers actually live in — search, social, email, content, and paid media.</p>' +
+          '<h3>What a digital marketing course digs into</h3>' +
+          '<ul><li><strong>Search & discovery:</strong> how customers find you, and how to be findable</li><li><strong>Social & content:</strong> earning attention without buying all of it</li><li><strong>Paid media:</strong> spending ad budget where it actually returns</li><li><strong>Measurement:</strong> attribution, funnels, and what "working" really means</li></ul>' +
+          '<div class="edit-note"><strong>Editor note:</strong> This is Prof. Hancock\'s area — strong spot for a personal video or a real campaign example/case from the course.</div>' +
+          '<p>The throughline across the whole concentration: <strong>strategy decides where to play, analysis proves what works, and digital is where much of it plays out today.</strong></p>',
+        pick: {
+          key: "topic_marketing",
+          label: "What pulled you most in Marketing? Pick anything that resonated.",
+          multi: true,
+          conc: "Marketing",
+          options: [
+            { id: "strategy", t: "The strategy side — deciding where to compete", short: "marketing strategy" },
+            { id: "analytics", t: "The analytics side — letting data settle it", short: "marketing analytics" },
+            { id: "digital", t: "The hands-on digital side — channels and campaigns", short: "digital marketing" },
+            { id: "creative", t: "Connecting with customers and building a brand", short: "brand building" }
+          ],
+          reactOk: "Noted — that's a real strength of the Marketing path. We'll bring this back at the end."
+        }
+      }
+    ]
+  }
+  ,
+
+  /* ===================== FINANCE ===================== */
+  {
+    id: "finance",
+    kind: "conc",
+    title: "Finance",
+    blurb: "The language of value — how the MBA finance path teaches you to read, fund, and grow a business.",
+    minutes: 12,
+    accent: "#15803D",
+    certStatement: "Completed the <em>Finance</em> concentration preview, exploring corporate finance, valuation, and capital decisions in the UToledo MBA.",
+    sections: [
+      {
+        eyebrow: "The core",
+        title: "Finance is how a business keeps score",
+        html:
+          '<div class="video-ph"><div class="vp-tag">Video placeholder</div><div class="play"><svg viewBox="0 0 24 24" fill="#003E7E"><path d="M8 5v14l11-7z"/></svg></div><div class="vp-label">Faculty intro: the Finance concentration</div><div class="vp-sub">Drop a short faculty welcome / concentration overview here</div></div>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Faculty welcome video — what the concentration covers, the roles it leads to (analyst, controller, FP&amp;A, treasury, advising). ~60 sec.</div>' +
+          '<p>Every decision a business makes eventually shows up as a number. Finance is the discipline of using those numbers to make better decisions: <strong>where to invest, how to fund it, and whether it actually created value.</strong></p>' +
+          '<p>The MBA core course <strong>Corporate Finance</strong> builds this fluency — reading financial statements, valuing investments, and weighing risk against return so you can argue for the right call with evidence, not hope.</p>' +
+          '<h3>The questions finance owns</h3>' +
+          '<ul><li>Is this project worth the money we\'d put into it?</li><li>Should we fund growth with cash, debt, or investors?</li><li>How much is this business — or this decision — actually worth?</li></ul>',
+        quiz: {
+          tag: "Try it",
+          stem: "A project costs $10,000 today and returns $12,000 a year from now. Beyond \"it makes money,\" what does finance want to know first?",
+          options: [
+            { t: "Whether $2,000 of profit beats what that $10,000 could earn elsewhere", correct: true },
+            { t: "Whether the office likes the project", correct: false },
+            { t: "Whether competitors are doing something similar", correct: false }
+          ],
+          fbOk: "Exactly. Finance always asks about opportunity cost and risk — a return only counts if it beats the alternatives.",
+          fbNo: "The core idea is opportunity cost: that $2,000 gain only matters if it beats what the $10,000 could earn elsewhere at similar risk."
+        }
+      },
+      {
+        eyebrow: "The toolkit",
+        title: "Risk, return, and the time value of money",
+        html:
+          '<p>One idea sits under almost everything in finance: <strong>a dollar today is worth more than a dollar later.</strong> Money can be invested, so future money has to be discounted back to compare it fairly with money now.</p>' +
+          '<div class="img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><div class="ip-label">Image placeholder</div><div class="ip-sub">Concept graphic — time value of money / cash flow timeline</div></div>' +
+          '<p>Pair that with risk: safer returns are worth less premium, riskier ones must promise more. Learning to balance the two is what separates a guess from an analysis — and it\'s the backbone of valuation, budgeting, and funding strategy.</p>',
+        quiz: {
+          tag: "Try it",
+          stem: "Someone offers you $1,000 now or $1,000 in three years (same certainty). Which has more value, and why?",
+          options: [
+            { t: "$1,000 in three years — you wait, so it's worth more", correct: false },
+            { t: "$1,000 now — you could invest it and have more in three years", correct: true },
+            { t: "They're identical — it's the same amount", correct: false }
+          ],
+          fbOk: "Right — that's the time value of money. Cash now can be put to work, so it's worth more than the same amount later.",
+          fbNo: "It's the money now — you could invest it and grow it. That's the time value of money, finance's foundational idea."
+        }
+      },
+      {
+        eyebrow: "The elective edge",
+        title: "Where finance can take you",
+        html:
+          '<p>Beyond the core, finance electives let you go deep in the direction that fits your goals — corporate financial management, investments, or financial analysis and modeling.</p>' +
+          '<h3>Paths the concentration opens</h3>' +
+          '<ul><li><strong>Corporate finance:</strong> guiding how a company funds and grows itself</li><li><strong>Investments &amp; markets:</strong> valuing assets and managing portfolios</li><li><strong>FP&amp;A &amp; analysis:</strong> turning data into forecasts leadership relies on</li></ul>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Confirm current finance electives and any CFA/credential alignment with the Finance department before publishing. Good spot for an alumni outcome.</div>' +
+          '<p>The throughline: <strong>finance gives you the credibility to be in the room when the big decisions get made — and the tools to make them well.</strong></p>',
+        pick: {
+          key: "topic_finance",
+          label: "What pulled you most in Finance? Pick anything that resonated.",
+          multi: true,
+          conc: "Finance",
+          options: [
+            { id: "corporate", t: "Guiding how a company funds and grows", short: "corporate finance" },
+            { id: "investments", t: "Valuing assets and investments", short: "investments" },
+            { id: "analysis", t: "Forecasting and financial modeling", short: "financial analysis" },
+            { id: "decisions", t: "Being in the room for big-money decisions", short: "financial decision-making" }
+          ],
+          reactOk: "Noted — Finance is built to give you exactly that credibility. We'll bring this back at the end."
+        }
+      }
+    ]
+  },
+
+  /* ===================== LEADERSHIP ===================== */
+  {
+    id: "leadership",
+    kind: "conc",
+    title: "Leadership",
+    blurb: "Results through people — how the MBA leadership path builds the skills to manage, motivate, and move teams.",
+    minutes: 12,
+    accent: "#7C3AED",
+    certStatement: "Completed the <em>Leadership</em> concentration preview, exploring management, motivation, and organizational effectiveness in the UToledo MBA.",
+    sections: [
+      {
+        eyebrow: "The core",
+        title: "Leadership is getting results through people",
+        html:
+          '<div class="video-ph"><div class="vp-tag">Video placeholder</div><div class="play"><svg viewBox="0 0 24 24" fill="#003E7E"><path d="M8 5v14l11-7z"/></svg></div><div class="vp-label">Faculty intro: the Leadership concentration</div><div class="vp-sub">Drop a short faculty welcome / concentration overview here</div></div>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Faculty welcome video — what the concentration covers and the roles it supports (manager, director, team lead, founder). ~60 sec.</div>' +
+          '<p>You can have the best strategy and the cleanest numbers and still fail — if you can\'t get people to move together. <strong>Leadership is the discipline of producing results through others.</strong></p>' +
+          '<p>The MBA core course <strong>Results-Based Management</strong> anchors this: setting clear goals, aligning a team around them, and holding the line on execution without crushing the people doing the work.</p>' +
+          '<h3>The questions leaders own</h3>' +
+          '<ul><li>How do I turn a goal into something a team will actually rally behind?</li><li>What motivates this person — and is it the same thing that motivates the next?</li><li>How do I give hard feedback in a way that improves the work?</li></ul>',
+        quiz: {
+          tag: "Try it",
+          stem: "Two strong employees are demotivated. One wants recognition, the other wants more autonomy. The leadership lesson is...",
+          options: [
+            { t: "Treat them identically — fairness means sameness", correct: false },
+            { t: "Motivation is individual; effective leaders adapt to the person", correct: true },
+            { t: "Offer both of them a raise and move on", correct: false }
+          ],
+          fbOk: "Exactly. Good leaders read what drives each person — fairness is about meeting people's real needs, not identical treatment.",
+          fbNo: "Not quite — motivation is individual. Treating people identically often misses what actually drives them."
+        }
+      },
+      {
+        eyebrow: "The skill",
+        title: "Influence without authority",
+        html:
+          '<p>Early in a career, you lead the people who report to you. As you rise, more and more of your impact comes from people who <strong>don\'t</strong> report to you — peers, other departments, even your own boss. That\'s influence without authority, and it\'s a learnable skill.</p>' +
+          '<div class="img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="11" r="2.5"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M15 21v-1a5 5 0 0 1 7-4"/></svg><div class="ip-label">Image placeholder</div><div class="ip-sub">Team / collaboration photo</div></div>' +
+          '<p>It runs on credibility, communication, and understanding what other people need to say yes. The leadership concentration builds these through coursework in organizational behavior, negotiation, and change — the human side of every business decision.</p>',
+        quiz: {
+          tag: "Try it",
+          stem: "You need another department's help, but you're not their boss. The most reliable way to get a yes is to...",
+          options: [
+            { t: "Pull rank and insist", correct: false },
+            { t: "Understand their priorities and frame the ask around what helps them too", correct: true },
+            { t: "Go around them to their manager", correct: false }
+          ],
+          fbOk: "Right — influence without authority works by aligning your ask with what the other side already cares about.",
+          fbNo: "Without authority, insisting or going around people backfires. Influence comes from framing the ask around their priorities."
+        }
+      },
+      {
+        eyebrow: "The elective edge",
+        title: "Becoming the person others follow",
+        html:
+          '<p>Leadership electives let you build depth in the areas that matter most for where you\'re headed — organizational behavior, talent development, negotiation, and leading change.</p>' +
+          '<h3>What the concentration develops</h3>' +
+          '<ul><li><strong>Self-awareness:</strong> understanding your own style and its blind spots</li><li><strong>Team dynamics:</strong> building, motivating, and repairing teams</li><li><strong>Change leadership:</strong> moving an organization through hard transitions</li></ul>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Confirm current leadership electives and any experiential/coaching components. Strong spot for an alumni story about a promotion or transition.</div>' +
+          '<p>The throughline: <strong>technical skills get you hired; leadership skills get you promoted — and decide how far you go.</strong></p>',
+        pick: {
+          key: "topic_leadership",
+          label: "What pulled you most in Leadership? Pick anything that resonated.",
+          multi: true,
+          conc: "Leadership",
+          options: [
+            { id: "motivate", t: "Motivating and getting the best from people", short: "motivating teams" },
+            { id: "influence", t: "Influence without authority", short: "influence" },
+            { id: "change", t: "Leading teams through change", short: "leading change" },
+            { id: "self", t: "Understanding my own leadership style", short: "self-awareness as a leader" }
+          ],
+          reactOk: "Noted — these are the skills that decide how far a career goes. We'll bring this back at the end."
+        }
+      }
+    ]
+  },
+
+  /* ===================== HUMAN RESOURCES ===================== */
+  {
+    id: "hr",
+    kind: "conc",
+    title: "Human Resources",
+    blurb: "People are the strategy — how the MBA HR path turns talent into a company's biggest advantage.",
+    minutes: 12,
+    accent: "#0E7C7B",
+    certStatement: "Completed the <em>Human Resources</em> concentration preview, exploring talent strategy, people analytics, and the modern HR function in the UToledo MBA.",
+    sections: [
+      {
+        eyebrow: "The core",
+        title: "HR is talent strategy, not paperwork",
+        html:
+          '<div class="video-ph"><div class="vp-tag">Video placeholder</div><div class="play"><svg viewBox="0 0 24 24" fill="#003E7E"><path d="M8 5v14l11-7z"/></svg></div><div class="vp-label">Faculty intro: the Human Resources concentration</div><div class="vp-sub">Drop a short faculty welcome / concentration overview here</div></div>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Faculty welcome video — reframe HR from "paperwork" to strategic talent management; mention roles (HRBP, talent, total rewards, people analytics). ~60 sec.</div>' +
+          '<p>Ask people what HR does and many say "hiring and benefits." Modern HR is bigger than that: <strong>it\'s how an organization wins and keeps the talent that everything else depends on.</strong></p>' +
+          '<p>A company\'s strategy is only as good as the people executing it. The HR concentration treats talent as a competitive advantage — covering how organizations attract, develop, reward, and retain the people who drive results.</p>' +
+          '<h3>The questions HR owns</h3>' +
+          '<ul><li>How do we hire the right people — and predict who\'ll actually succeed?</li><li>What makes good people stay, and what quietly drives them out?</li><li>How do we pay and reward fairly in a way that supports the strategy?</li></ul>',
+        quiz: {
+          tag: "Try it",
+          stem: "A company has high turnover among its best performers. The strategic HR question is...",
+          options: [
+            { t: "How fast can we replace them?", correct: false },
+            { t: "Why are our top people leaving, and what's the real cost?", correct: true },
+            { t: "Can we just pay everyone less to save money?", correct: false }
+          ],
+          fbOk: "Exactly. Strategic HR digs into root causes and the true cost of losing top talent — replacing people is expensive and rarely the fix.",
+          fbNo: "Strategic HR asks why top performers leave and what it truly costs — not just how to replace them faster."
+        }
+      },
+      {
+        eyebrow: "The shift",
+        title: "People analytics: HR meets data",
+        html:
+          '<p>HR has become a data discipline. Instead of relying on gut feel, modern HR uses <strong>people analytics</strong> — measuring what predicts strong hires, what drives engagement, and where turnover risk is building before it happens.</p>' +
+          '<div class="img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg><div class="ip-label">Image placeholder</div><div class="ip-sub">People-analytics dashboard or workforce chart</div></div>' +
+          '<p>This is also where credentials matter. The concentration aligns with the kind of competency models behind professional certifications like <strong>SHRM and HRCI</strong>, giving the work real-world weight beyond the classroom.</p>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Confirm exact SHRM/HRCI alignment language with the department before publishing — keep claims accurate to current accreditation status.</div>',
+        quiz: {
+          tag: "Try it",
+          stem: "\"People analytics\" mostly means...",
+          options: [
+            { t: "Monitoring employees to catch mistakes", correct: false },
+            { t: "Using workforce data to make better talent decisions", correct: true },
+            { t: "Replacing HR staff with software", correct: false }
+          ],
+          fbOk: "Right — it's about using data to hire, develop, and retain people more effectively, not surveillance.",
+          fbNo: "It's about using workforce data to make smarter talent decisions — hiring, engagement, retention — not surveillance."
+        }
+      },
+      {
+        eyebrow: "The elective edge",
+        title: "Where HR leads",
+        html:
+          '<p>HR electives let you build depth in the areas that define the modern function — staffing and selection, compensation and rewards, employment law, and organizational development.</p>' +
+          '<h3>Paths the concentration opens</h3>' +
+          '<ul><li><strong>HR business partner:</strong> the strategic link between people and the business</li><li><strong>Total rewards:</strong> designing pay and benefits that attract and keep talent</li><li><strong>People analytics &amp; talent:</strong> using data to shape the workforce</li></ul>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Confirm current HR electives and credential pathways. Strong spot for an alumni working in a people/talent role.</div>' +
+          '<p>The throughline: <strong>every organization runs on people — HR is where you learn to make that the advantage instead of the bottleneck.</strong></p>',
+        pick: {
+          key: "topic_hr",
+          label: "What pulled you most in Human Resources? Pick anything that resonated.",
+          multi: true,
+          conc: "Human Resources",
+          options: [
+            { id: "talent", t: "Attracting and keeping great people", short: "talent strategy" },
+            { id: "analytics", t: "People analytics — using workforce data", short: "people analytics" },
+            { id: "rewards", t: "Designing fair pay and rewards", short: "total rewards" },
+            { id: "culture", t: "Shaping culture and engagement", short: "culture and engagement" }
+          ],
+          reactOk: "Noted — HR is where people become the advantage. We'll bring this back at the end."
+        }
+      }
+    ]
+  },
+
+  /* ===================== ADMINISTRATION (generalist track) ===================== */
+  {
+    id: "administration",
+    kind: "conc",
+    title: "Administration",
+    blurb: "The flexible path — design your own mix across finance, marketing, leadership, and more.",
+    minutes: 10,
+    accent: "#B58A00",
+    certStatement: "Completed the <em>Administration</em> concentration preview, exploring the flexible, generalist MBA path at UToledo.",
+    sections: [
+      {
+        eyebrow: "The idea",
+        title: "Not every leader wants to specialize",
+        html:
+          '<div class="video-ph"><div class="vp-tag">Video placeholder</div><div class="play"><svg viewBox="0 0 24 24" fill="#003E7E"><path d="M8 5v14l11-7z"/></svg></div><div class="vp-label">Faculty / advisor intro: the Administration track</div><div class="vp-sub">Drop a short welcome explaining the flexible path here</div></div>' +
+          '<div class="edit-note"><strong>Editor note:</strong> This module is intentionally different — it sells flexibility, not a single discipline. Confirm the Administration track\'s current rules with the Graduate Programs office.</div>' +
+          '<p>Most concentrations ask you to go deep in one area. <strong>Administration is the path for people who want range</strong> — the generalist track for students who\'d rather build a broad, well-rounded leadership toolkit than specialize in a single function.</p>' +
+          '<p>Instead of a fixed major, you choose a variety of electives across different areas — a bit of finance, some marketing, a course in leadership or operations — and assemble the mix that fits where you want to go.</p>' +
+          '<h3>Who this fits</h3>' +
+          '<ul><li>General managers and people running whole units, not one function</li><li>Entrepreneurs who need to understand every part of a business</li><li>Career-changers exploring which area pulls them most</li></ul>',
+        quiz: {
+          tag: "Quick check",
+          stem: "The Administration track is best described as...",
+          options: [
+            { t: "A deep specialization in one business function", correct: false },
+            { t: "A flexible, generalist path across multiple areas", correct: true },
+            { t: "A track only for current administrators", correct: false }
+          ],
+          fbOk: "Exactly. Administration is the build-your-own, broad path — ideal when range matters more than a single specialty.",
+          fbNo: "Not quite — Administration is the flexible, generalist option: a mix of electives across areas rather than one deep major."
+        }
+      },
+      {
+        eyebrow: "The advantage",
+        title: "Breadth is its own strength",
+        html:
+          '<p>Specialists go deep. Generalists connect. As you move into broader leadership roles, the ability to <strong>speak finance to the finance team, marketing to the marketers, and operations to the plant</strong> becomes its own kind of expertise.</p>' +
+          '<div class="img-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg><div class="ip-label">Image placeholder</div><div class="ip-sub">Concept graphic — connected disciplines / generalist hub</div></div>' +
+          '<p>The MBA core already gives every student this cross-functional base. The Administration track doubles down on it, letting you tune your electives to the exact blend your career calls for.</p>',
+        quiz: {
+          tag: "Quick check",
+          stem: "Why can breadth be an advantage in a senior role?",
+          options: [
+            { t: "Senior leaders only need to know one thing deeply", correct: false },
+            { t: "Broad leaders can connect and translate across functions", correct: true },
+            { t: "Breadth means you never have to make decisions", correct: false }
+          ],
+          fbOk: "Right — leaders who span functions can align the whole organization, not just one corner of it.",
+          fbNo: "The value of breadth is connection: leaders who understand multiple functions can align the whole organization."
+        }
+      },
+      {
+        eyebrow: "The fit",
+        title: "Design the MBA around you",
+        html:
+          '<p>With the Administration track, you and an advisor shape an elective mix around your goals rather than a predefined major. It\'s the most flexible way through the program.</p>' +
+          '<h3>What this path gives you</h3>' +
+          '<ul><li><strong>Flexibility:</strong> sample multiple areas instead of committing to one</li><li><strong>Relevance:</strong> match coursework to your actual career direction</li><li><strong>Range:</strong> graduate ready to lead across functions, not just within one</li></ul>' +
+          '<div class="edit-note"><strong>Editor note:</strong> Confirm advising process and any constraints on elective selection. Good spot to point toward speaking with a graduate advisor.</div>' +
+          '<p>The throughline: <strong>if you\'re aiming to lead broadly, the most specialized choice you can make is choosing not to over-specialize.</strong></p>',
+        pick: {
+          key: "topic_administration",
+          label: "What pulled you most about the Administration path? Pick anything that resonated.",
+          multi: true,
+          conc: "Administration",
+          options: [
+            { id: "flexibility", t: "The flexibility to mix areas", short: "a flexible, custom path" },
+            { id: "breadth", t: "Building broad, cross-functional range", short: "cross-functional breadth" },
+            { id: "general", t: "Preparing to lead a whole unit, not one function", short: "general management" },
+            { id: "explore", t: "Still exploring which area fits me", short: "room to explore" }
+          ],
+          reactOk: "Noted — breadth is its own kind of strength. We'll bring this back at the end."
+        }
+      }
+    ]
+  }
+];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+function loadState(){
+  try { var s = JSON.parse(localStorage.getItem(CONFIG.storageKey) || "{}"); return (s && typeof s === "object") ? s : {}; }
+  catch(e){ return {}; }
+}
+function saveState(s){ try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(s)); } catch(e){} }
+function isComplete(id){ var s = loadState(); return !!(s.completed && s.completed[id]); }
+function markComplete(id){ var s = loadState(); s.completed = s.completed || {}; s.completed[id] = true; saveState(s); }
+function concentrationsDone(){ var s = loadState(); var c = s.completed || {}; var n=0; MODULES.forEach(function(m){ if(m.kind==="conc" && c[m.id]) n++; }); return n; }
+function introDone(){ return isComplete("intro"); }
+function masterUnlocked(){ return concentrationsDone() >= CONFIG.concentrationsToUnlockMaster; }
+function masterEarned(){ var s = loadState(); return !!(s.completed && s.completed.master); }
+
+// ---- pick (selection) storage ----
+function savePick(key, ids){ var s = loadState(); s.picks = s.picks || {}; s.picks[key] = ids; saveState(s); }
+function getPick(key){ var s = loadState(); return (s.picks && s.picks[key]) ? s.picks[key] : []; }
+function pickOptionsFor(key){
+  // returns the option objects {id,t,short} for a stored pick key, across all modules
+  for(var i=0;i<MODULES.length;i++){
+    var secs = MODULES[i].sections;
+    for(var j=0;j<secs.length;j++){
+      if(secs[j].pick && secs[j].pick.key === key) return secs[j].pick.options;
+    }
+  }
+  return [];
+}
+function pickLabels(key){
+  // human-readable short labels for what the user selected under a key
+  var ids = getPick(key); var opts = pickOptionsFor(key); var out = [];
+  ids.forEach(function(id){
+    var o = opts.filter(function(x){return x.id===id;})[0];
+    if(o) out.push(o.short || o.t);
+  });
+  return out;
+}
+
+function resetProgress(){
+  if(confirm("Reset all preview progress on this device? This can't be undone.")){
+    localStorage.removeItem(CONFIG.storageKey);
+    renderHub();
+  }
+}
+
+/* ============================================================
+   HUB RENDERING
+   ============================================================ */
+function esc(s){ return (s==null?"":String(s)).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+
+function moduleCard(m, idx, locked){
+  var done = isComplete(m.id);
+  var clickable = !locked;
+  var stateBadge = done ? '<div class="badge-state done">✓ Completed</div>'
+                  : locked ? '<div class="badge-state lock">🔒 Locked</div>' : '';
+  var topClass = m.kind === "intro" ? "card-top intro" : "card-top";
+  var lockMsg = locked ? '<div class="lock-msg">Complete the Program Overview to unlock this preview.</div>' : '';
+  var cta = done ? 'Revisit' : (locked ? '' : 'Start');
+  var ctaHtml = locked ? '' : '<div class="card-cta">'+cta+' <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>';
+  var numLabel = m.kind === "intro" ? "Start here" : ("Concentration");
+  return '' +
+    '<div class="mod-card '+(clickable?"clickable":"locked")+'" '+(clickable?'onclick="openModule(\''+m.id+'\')"':'')+'>' +
+      stateBadge +
+      '<div class="'+topClass+'"><div class="deco"></div><div class="deco2"></div><div class="card-num">'+esc(numLabel)+'</div></div>' +
+      '<div class="card-body">' +
+        '<h3>'+esc(m.title)+'</h3>' +
+        '<p>'+esc(m.blurb)+'</p>' +
+        '<div class="card-foot">' +
+          '<div class="card-time"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ~'+m.minutes+' min</div>' +
+          ctaHtml +
+        '</div>' +
+        lockMsg +
+      '</div>' +
+    '</div>';
+}
+
+function renderHub(){
+  var intro = MODULES.filter(function(m){return m.kind==="intro";});
+  var concs = MODULES.filter(function(m){return m.kind==="conc";});
+
+  document.getElementById("introGrid").innerHTML = intro.map(function(m,i){ return moduleCard(m,i,false); }).join("");
+
+  var lockConcs = !introDone();
+  document.getElementById("concGrid").innerHTML = concs.map(function(m,i){ return moduleCard(m,i,lockConcs); }).join("");
+
+  // progress bar: count intro + concentrations
+  var total = MODULES.length;
+  var doneCount = MODULES.filter(function(m){return isComplete(m.id);}).length;
+  var pct = total ? Math.round((doneCount/total)*100) : 0;
+  document.getElementById("hubProgressFill").style.width = pct + "%";
+  var cnt = document.getElementById("hubProgressCount");
+  if(doneCount===0) cnt.textContent = "Not started yet";
+  else cnt.textContent = doneCount + " of " + total + " complete";
+
+  // master card
+  renderMasterCard();
+}
+
+function renderMasterCard(){
+  var slot = document.getElementById("masterCardSlot");
+  var need = CONFIG.concentrationsToUnlockMaster;
+  var have = concentrationsDone();
+  var unlocked = masterUnlocked();
+  var earned = masterEarned();
+
+  if(earned){
+    slot.innerHTML = '' +
+      '<div class="master-card">' +
+        '<div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>' +
+        '<div class="mc-body">' +
+          '<div class="eyebrow">Earned</div>' +
+          '<h3>Program Explorer Badge</h3>' +
+          '<p>You explored the overview plus two concentrations. Nicely done — you have a real feel for the program now.</p>' +
+          '<button class="btn btn-gold mc-btn" onclick="openMasterCert()">View your badge</button>' +
+        '</div>' +
+      '</div>';
+  } else if(unlocked){
+    slot.innerHTML = '' +
+      '<div class="master-card">' +
+        '<div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg></div>' +
+        '<div class="mc-body">' +
+          '<div class="eyebrow">Unlocked</div>' +
+          '<h3>Claim your Program Explorer Badge</h3>' +
+          '<p>You\'ve completed enough to earn it. Claim your badge and take the next step.</p>' +
+          '<button class="btn btn-gold mc-btn" onclick="openMasterCert()">Claim badge</button>' +
+        '</div>' +
+      '</div>';
+  } else {
+    var remain = need - have;
+    slot.innerHTML = '' +
+      '<div class="master-card locked">' +
+        '<div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>' +
+        '<div class="mc-body">' +
+          '<div class="eyebrow">Master badge</div>' +
+          '<h3>Program Explorer Badge</h3>' +
+          '<p>Complete any <strong>'+need+' concentration previews</strong> to earn this. '+(have>0?('You\'ve done '+have+' — just '+remain+' to go.'):'')+'</p>' +
+        '</div>' +
+      '</div>';
+  }
+}
+
+/* ============================================================
+   MODULE FLOW
+   ============================================================ */
+var current = { id:null, idx:0, mod:null, answered:{} };
+
+function openModule(id){
+  var mod = MODULES.filter(function(m){return m.id===id;})[0];
+  if(!mod) return;
+  if(mod.kind==="conc" && !introDone()){ return; }
+  current = { id:id, idx:0, mod:mod, answered:{} };
+  document.getElementById("modTopTitle").innerHTML = 'UToledo <span>MBA</span> · ' + esc(mod.title);
+  renderSection();
+  document.getElementById("moduleView").classList.add("active");
+  window.scrollTo(0,0);
+}
+
+function closeModule(){
+  document.getElementById("moduleView").classList.remove("active");
+  renderHub();
+  window.scrollTo(0,0);
+}
+
+function renderSection(){
+  var mod = current.mod, idx = current.idx, sec = mod.sections[idx];
+  var total = mod.sections.length;
+
+  // step dots
+  var dots = "";
+  for(var i=0;i<total;i++){
+    var cls = i<idx ? "done" : (i===idx ? "active" : "");
+    dots += '<div class="step-dot '+cls+'"><div class="dot">'+(i<idx?'✓':(i+1))+'</div></div>';
+    if(i<total-1) dots += '<div class="sd-line"></div>';
+  }
+
+  // quiz
+  var quizHtml = "";
+  if(sec.quiz){
+    var opts = sec.quiz.options.map(function(o,oi){
+      return '<div class="opt" onclick="answerQuiz('+oi+')" data-oi="'+oi+'">'+esc(o.t)+'</div>';
+    }).join("");
+    quizHtml = '<div class="quiz" id="quizBox">' +
+      '<div class="q-tag">'+esc(sec.quiz.tag||"Quick check")+'</div>' +
+      '<div class="q-stem">'+esc(sec.quiz.stem)+'</div>' +
+      opts +
+      '<div class="q-fb" id="quizFb"></div>' +
+    '</div>';
+  }
+
+  // pick (select-all reflect-back) — replaces old reflection
+  var pickHtml = "";
+  var pickGate = false;
+  if(sec.pick){
+    pickGate = true;
+    var saved = getPick(sec.pick.key);
+    var optsP = sec.pick.options.map(function(o){
+      var on = saved.indexOf(o.id) !== -1 ? " on" : "";
+      return '<div class="pick-opt'+on+'" data-pid="'+esc(o.id)+'" onclick="togglePick(this)">' +
+        '<div class="box"><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></div>' +
+        '<span>'+esc(o.t)+'</span></div>';
+    }).join("");
+    pickHtml = '<div class="pick" id="pickBox">' +
+      '<label class="pick-label">'+esc(sec.pick.label)+'</label>' +
+      '<div class="pick-opts">'+optsP+'</div>' +
+      '<div class="pick-react" id="pickReact">'+esc(sec.pick.reactOk||"")+'</div>' +
+      '<div class="pick-hint">Pick at least one to finish — there are no wrong answers.</div>' +
+    '</div>';
+  }
+
+  // nav
+  var isLast = idx === total-1;
+  var backBtn = idx>0 ? '<button class="btn btn-ghost" onclick="prevSection()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back</button>' : '<span></span>';
+  var nextLabel = isLast ? "Finish & get certificate" : "Continue";
+  var gateAttr = (pickGate && getPick(sec.pick.key).length===0) ? ' disabled' : '';
+  var nextBtn = '<button class="btn btn-primary" id="nextBtn"'+gateAttr+' onclick="nextSection()">'+nextLabel+' <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>';
+
+  var heroHtml = idx===0 ? '<div class="mod-hero"><div class="eyebrow">'+esc(mod.kind==="intro"?"Program Overview":(mod.title+" Concentration"))+'</div><h1>'+esc(mod.title==="Program Overview"?"The UToledo MBA":mod.title)+'</h1><p>'+esc(mod.blurb)+'</p></div>' : '';
+
+  document.getElementById("modWrap").innerHTML =
+    heroHtml +
+    '<div class="step-track">'+dots+'</div>' +
+    '<div class="panel active">' +
+      '<div class="p-eyebrow">'+esc(sec.eyebrow||("Section "+(idx+1)))+'</div>' +
+      '<h2>'+esc(sec.title)+'</h2>' +
+      sec.html +
+      quizHtml +
+      pickHtml +
+    '</div>' +
+    '<div class="panel-nav">'+backBtn+nextBtn+'</div>';
+
+  // show react line if they already have a selection
+  if(sec.pick && getPick(sec.pick.key).length>0){
+    var pr = document.getElementById("pickReact"); if(pr) pr.classList.add("show");
+  }
+
+  // restore quiz answer state if already answered
+  if(sec.quiz && current.answered[idx]!=null){
+    applyQuizState(idx, current.answered[idx]);
+  }
+
+  // module progress bar
+  var pct = Math.round(((idx)/(total))*100);
+  document.getElementById("modProgressFill").style.width = pct + "%";
+  window.scrollTo(0,0);
+}
+
+function answerQuiz(oi){
+  var idx = current.idx, sec = current.mod.sections[idx];
+  if(!sec.quiz) return;
+  if(current.answered[idx]!=null) return; // lock after first answer
+  current.answered[idx] = oi;
+  applyQuizState(idx, oi);
+}
+
+function togglePick(el){
+  var idx = current.idx, sec = current.mod.sections[idx];
+  if(!sec.pick) return;
+  var id = el.getAttribute("data-pid");
+  var ids = getPick(sec.pick.key).slice();
+  var pos = ids.indexOf(id);
+  if(pos === -1){ ids.push(id); el.classList.add("on"); }
+  else { ids.splice(pos,1); el.classList.remove("on"); }
+  savePick(sec.pick.key, ids);
+  // toggle the react line + the advance gate
+  var pr = document.getElementById("pickReact");
+  if(pr){ if(ids.length>0) pr.classList.add("show"); else pr.classList.remove("show"); }
+  var nb = document.getElementById("nextBtn");
+  if(nb){ nb.disabled = (ids.length===0); }
+}
+
+function applyQuizState(idx, oi){
+  var sec = current.mod.sections[idx];
+  var box = document.getElementById("quizBox");
+  if(!box) return;
+  var opts = box.querySelectorAll(".opt");
+  opts.forEach(function(el){
+    var i = parseInt(el.getAttribute("data-oi"),10);
+    el.style.pointerEvents = "none";
+    if(sec.quiz.options[i].correct) el.classList.add("correct");
+    if(i===oi && !sec.quiz.options[i].correct) el.classList.add("wrong");
+    if(i===oi) el.classList.add("selected");
+  });
+  var fb = document.getElementById("quizFb");
+  var correct = sec.quiz.options[oi].correct;
+  fb.className = "q-fb show " + (correct?"ok":"no");
+  fb.innerHTML = correct ? esc(sec.quiz.fbOk) : esc(sec.quiz.fbNo);
+}
+
+function nextSection(){
+  var mod = current.mod, total = mod.sections.length;
+  if(current.idx < total-1){
+    current.idx++;
+    renderSection();
+  } else {
+    // finish module
+    markComplete(mod.id);
+    document.getElementById("modProgressFill").style.width = "100%";
+    openModuleCert(mod);
+  }
+}
+function prevSection(){
+  if(current.idx>0){ current.idx--; renderSection(); }
+}
+
+/* ============================================================
+   CERTIFICATES
+   ============================================================ */
+function todayStr(){
+  var d = new Date();
+  return d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+}
+
+function certHtml(opts){
+  // opts: eyebrow, statement, ctaTitle, ctaText, isMaster
+  return '' +
+    '<h2>'+(opts.isMaster?"You're a Program Explorer!":"You did it!")+'</h2>' +
+    '<div class="cm-sub">'+(opts.isMaster?"You\'ve explored the overview and two concentrations.":"Print or save your certificate below.")+'</div>' +
+    '<div class="cert-name-row"><label>Your name</label><input type="text" id="certNameInput" placeholder="Type your name" oninput="updateCertName()"></div>' +
+    '<div class="certificate" id="certCanvas">' +
+      '<div class="c-seal">'+(opts.isMaster?
+          '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 17l-6.3 4.4L8 14 2 9.4h7.6z"/></svg>':
+          '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>')+'</div>' +
+      '<div class="c-eyebrow">'+esc(opts.eyebrow)+'</div>' +
+      
+      '<div class="c-statement">'+opts.statement+'</div>' +
+      '<div class="c-foot">' +
+        '<div>Date<strong>'+todayStr()+'</strong></div>' +
+        '<div style="text-align:right;">Issued by<strong>'+esc(CONFIG.issuer)+'</strong></div>' +
+      '</div>' +
+    '</div>' +
+    (opts.recap ? '<div class="full-circle"><div class="fc-label">★ Your path, full circle</div>'+opts.recap+'</div>' : '') +
+    '<div class="cert-cta">' +
+      '<h3>'+esc(opts.ctaTitle)+'</h3>' +
+      '<p>'+esc(opts.ctaText)+'</p>' +
+      '<div class="cert-actions">' +
+        '<a class="btn btn-gold" href="'+esc(CONFIG.ctaUrl)+'" target="_blank" rel="noopener">Learn more / Request info</a>' +
+      '</div>' +
+    '</div>' +
+    '<div class="cert-actions">' +
+      '<button class="btn btn-primary" onclick="downloadCertificate()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Download certificate</button>' +
+      (opts.isMaster?'<button class="btn btn-ghost" onclick="closeCert()">Back to modules</button>':
+        '<button class="btn btn-ghost" onclick="afterModuleCert()">Continue exploring</button>')+
+    '</div>';
+}
+
+function updateCertName(){}
+
+function downloadCertificate(){
+  var nameInput = document.getElementById("certNameInput");
+  var name = nameInput ? nameInput.value.trim() : "";
+  var canvas = document.getElementById("certCanvas");
+  if(typeof html2canvas === "undefined"){
+    alert("The download helper didn't load (it needs an internet connection the first time). Please check your connection and try again.");
+    return;
+  }
+  html2canvas(canvas, { scale: 2, backgroundColor: "#ffffff", useCORS: true }).then(function(rendered){
+    var link = document.createElement("a");
+    var safe = name.replace(/[^a-z0-9]+/gi, "_").replace(/^_+|_+$/g, "");
+    link.download = "UToledo_MBA_Certificate_" + (safe || "Preview") + ".png";
+    link.href = rendered.toDataURL("image/png");
+    link.click();
+  }).catch(function(err){
+    console.error(err);
+    alert("Sorry, the download hit an error. Please try again.");
+  });
+}
+
+function openModuleCert(mod){
+  var isConc = mod.kind==="conc";
+  document.getElementById("certModal").innerHTML = certHtml({
+    eyebrow: "Certificate of Completion · UToledo MBA Preview",
+    statement: mod.certStatement,
+    ctaTitle: isConc ? "Take this further" : "Find your focus",
+    ctaText: isConc ? "See the full concentration — courses, faculty, and how it fits your goals." :
+                      "Explore the concentration previews next, or jump straight to the program details.",
+    isMaster:false
+  });
+  document.getElementById("certOverlay").classList.add("active");
+}
+
+function joinNice(arr){
+  if(!arr.length) return "";
+  if(arr.length===1) return arr[0];
+  if(arr.length===2) return arr[0]+" and "+arr[1];
+  return arr.slice(0,-1).join(", ")+", and "+arr[arr.length-1];
+}
+
+function buildFullCircle(){
+  // Motivation (from intro) + which concentrations explored + topics that pulled them.
+  var motivationMap = {
+    curious:"exploring what an MBA could do", promotion:"aiming for a promotion",
+    switch:"thinking about a career change", startup:"considering starting something of your own",
+    lead:"moving into leadership", employer:"a nudge from your employer"
+  };
+  var motiveIds = getPick("motivation");
+  var motives = motiveIds.map(function(id){ return motivationMap[id] || id; });
+
+  // explored concentrations = completed conc modules; collect topic labels per explored one
+  var exploredTopics = [];
+  var exploredNames = [];
+  MODULES.forEach(function(m){
+    if(m.kind==="conc" && isComplete(m.id)){
+      exploredNames.push(m.title);
+      var labels = pickLabels("topic_"+m.id);
+      labels.forEach(function(l){ exploredTopics.push(l); });
+    }
+  });
+
+  // Build a warm, simple recap (no heavy branching).
+  var parts = [];
+  if(motives.length){
+    parts.push('<p>You came in <strong>'+esc(joinNice(motives))+'</strong>.</p>');
+  }
+  if(exploredNames.length){
+    var topicLine = exploredTopics.length
+      ? '<p>What pulled you most: <strong>'+esc(joinNice(exploredTopics))+'</strong>.</p>'
+      : '';
+    parts.push('<p>You explored <strong>'+esc(joinNice(exploredNames))+'</strong>.</p>'+topicLine);
+  }
+  parts.push('<p>That mix is exactly what the UToledo MBA is built to develop — a strong cross-functional core, plus the room to go deep where it matters to you.</p>');
+  return parts.join("");
+}
+
+function openMasterCert(){
+  markComplete("master");
+  var recap = buildFullCircle();
+  document.getElementById("certModal").innerHTML = certHtml({
+    eyebrow: "Program Explorer Badge · UToledo MBA Preview",
+    statement: 'Explored the UToledo MBA Program Overview and multiple concentrations, and is <em>ready for what comes next.</em>',
+    ctaTitle: "You've seen what's possible.",
+    ctaText: "Take the next step — talk to our team about how the UToledo MBA fits your goals.",
+    isMaster:true,
+    recap: recap
+  });
+  document.getElementById("certOverlay").classList.add("active");
+}
+
+function afterModuleCert(){
+  closeCert();
+  closeModule();
+}
+function closeCert(){
+  document.getElementById("certOverlay").classList.remove("active");
+  renderHub();
+}
+
+// close cert overlay on backdrop click
+document.getElementById("certOverlay").addEventListener("click", function(e){
+  if(e.target === this) closeCert();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderHub();
+</script>
+</body>
+</html>
